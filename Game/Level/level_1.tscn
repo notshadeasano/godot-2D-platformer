@@ -1,0 +1,107 @@
+[gd_scene format=4 uid="uid://bcef1tjfubg7v"]
+
+[ext_resource type="TileSet" uid="uid://cwkadvr0tiro5" path="res://Game/Level/tile_set.tres" id="1_4wfsh"]
+[ext_resource type="Script" uid="uid://cjc7i3dgklld5" path="res://Game/Level/background.gd" id="1_86nk0"]
+[ext_resource type="Texture2D" uid="uid://bkg6wd617wrw6" path="res://Assets/Sprites/Backgrounds/backgroundForest.png" id="1_dycuj"]
+[ext_resource type="PackedScene" uid="uid://b4b6ti2qvl4q4" path="res://Game/Player/player.tscn" id="3_2ugy1"]
+[ext_resource type="PackedScene" uid="uid://oc08wjdynq8n" path="res://Game/Level/Enemy/enemy.tscn" id="4_80f45"]
+[ext_resource type="PackedScene" uid="uid://w7lcnkebj7a8" path="res://Game/Level/Coin/coin.tscn" id="5_3a4mk"]
+[ext_resource type="PackedScene" uid="uid://dl7rvehm7156t" path="res://Game/Level/Endflag/endflag.tscn" id="6_vr8tj"]
+[ext_resource type="PackedScene" uid="uid://bjeb754iiccx" path="res://Game/Level/level_2.tscn" id="8_5reni"]
+
+[node name="Level" type="Node2D" unique_id=2005353159]
+
+[node name="Background" type="Node2D" parent="." unique_id=1341538273]
+modulate = Color(0, 0.49411765, 0, 1)
+script = ExtResource("1_86nk0")
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background" unique_id=345159621]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="BackgroundSprite2" type="Sprite2D" parent="Background" unique_id=1328183416]
+position = Vector2(513, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="BackgroundSprite3" type="Sprite2D" parent="Background" unique_id=276835407]
+position = Vector2(1025, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="BackgroundSprite4" type="Sprite2D" parent="Background" unique_id=134710580]
+position = Vector2(1536, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="BackgroundSprite5" type="Sprite2D" parent="Background" unique_id=1463380812]
+position = Vector2(-512, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="BackgroundSprite6" type="Sprite2D" parent="Background" unique_id=923917895]
+position = Vector2(-1024, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="BackgroundSprite7" type="Sprite2D" parent="Background" unique_id=221907870]
+position = Vector2(-1535, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_dycuj")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1284680687]
+tile_map_data = PackedByteArray("AAAAAAAAAAABAAYAAAAAAAEAAAABAAcAAAABAAAAAAACAAYAAAABAAEAAAACAAcAAAACAAAAAAADAAYAAAACAAEAAAADAAcAAAAFAP//AAACAAYAAAAFAAAAAAACAAcAAAAGAP//AAACAAYAAAAGAAAAAAACAAcAAAAHAP//AAACAAYAAAAHAAAAAAACAAcAAAAIAP//AAACAAYAAAAIAAAAAAACAAcAAAAJAP//AAACAAYAAAAJAAAAAAACAAcAAAAKAP//AAACAAYAAAAKAAAAAAACAAcAAAALAP//AAACAAYAAAALAAAAAAACAAcAAAAMAP//AAACAAYAAAAMAAAAAAACAAcAAAANAP//AAACAAYAAAANAAAAAAACAAcAAAAOAP//AAACAAYAAAAOAAAAAAACAAcAAAAPAP//AAACAAYAAAAPAAAAAAACAAcAAAAEAP//AAABAAYAAAAEAAAAAAABAAcAAAAQAP//AAADAAYAAAAQAAAAAAADAAcAAAAEAP7/AAABAAEAAAAFAP7/AAACAAEAAAAGAP7/AAACAAEAAAAHAP7/AAACAAEAAAAIAP7/AAACAAEAAAAJAP7/AAACAAEAAAAKAP7/AAACAAEAAAALAP7/AAACAAEAAAAMAP7/AAACAAEAAAANAP7/AAACAAEAAAAOAP7/AAACAAEAAAAPAP7/AAACAAEAAAAQAP7/AAADAAEAAAAAAP//AAABAAEAAAABAP//AAACAAEAAAACAP//AAADAAEAAAD9/wAAAAAAAAEAAAD9/wEAAAAAAAYAAAD9/wIAAAAAAAcAAADl//z/AAABAAEAAADm//z/AAACAAEAAADn//z/AAADAAEAAADs//7/AAABAAEAAADt//7/AAACAAEAAADu//7/AAADAAEAAADz//r/AAABAAEAAAD0//r/AAACAAEAAAD1//r/AAADAAEAAAD3//7/AAABAAEAAAD4//7/AAACAAEAAAD5//7/AAADAAEAAAD3/wIAAAABAAYAAAD3/wMAAAABAAcAAAD4/wIAAAACAAYAAAD4/wMAAAACAAcAAAD5/wIAAAADAAYAAAD5/wMAAAADAAcAAADz////AAABAAYAAADz/wAAAAABAAcAAAD0////AAACAAYAAAD0/wAAAAACAAcAAAD1////AAADAAYAAAD1/wAAAAADAAcAAADs////AAABAAYAAADt////AAACAAYAAADu////AAADAAYAAADl////AAABAAEAAADl/wAAAAABAAcAAADm////AAACAAEAAADm/wAAAAACAAcAAADn////AAADAAEAAADn/wAAAAADAAcAAADz//7/AAABAAEAAAD0//7/AAACAAEAAAD1//7/AAADAAEAAAD3/wEAAAABAAYAAAD4/wEAAAACAAYAAAD5/wEAAAADAAYAAAD3/wAAAAABAAYAAAD4/wAAAAACAAYAAAD5/wAAAAADAAYAAAD3////AAABAAYAAAD4////AAACAAYAAAD5////AAADAAYAAADx/wEAAAAAAAEAAADs/wMAAAABAAEAAADt/wMAAAACAAEAAADu/wMAAAADAAEAAADq/wIAAAAAAAEAAADn/wQAAAAAAAEAAADk/wQAAAAAAAEAAADi/wIAAAAAAAEAAADq/wMAAAAAAAYAAADq/wQAAAAAAAcAAADn/wUAAAAAAAYAAADn/wYAAAAAAAYAAADk/wUAAAAAAAYAAADk/wYAAAAAAAYAAADi/wMAAAAAAAYAAADi/wQAAAAAAAYAAADx/wIAAAAAAAYAAADx/wMAAAAAAAYAAADx/wQAAAAAAAYAAADn/wcAAAAAAAcAAADk/wcAAAAAAAYAAADk/wgAAAAAAAYAAADk/wkAAAAAAAYAAADi/wUAAAAAAAcAAADk/woAAAAAAAcAAADx/wUAAAAAAAcAAADw//z/AAAAAAEAAADw//3/AAAAAAYAAADw//7/AAAAAAcAAAA=")
+tile_set = ExtResource("1_4wfsh")
+
+[node name="Player" parent="." unique_id=431132947 instance=ExtResource("3_2ugy1")]
+position = Vector2(189, -54)
+
+[node name="Ennemies" type="Node" parent="." unique_id=485582705]
+
+[node name="Enemy" parent="Ennemies" unique_id=1351834882 instance=ExtResource("4_80f45")]
+position = Vector2(-19, 7)
+
+[node name="Enemy2" parent="Ennemies" unique_id=2008511766 instance=ExtResource("4_80f45")]
+position = Vector2(-80, -12)
+move_speed = 30.0
+
+[node name="Enemy3" parent="Ennemies" unique_id=282668167 instance=ExtResource("4_80f45")]
+position = Vector2(-211, -59)
+move_direction = Vector2(30, 0)
+move_speed = 40.0
+
+[node name="Enemy4" parent="Ennemies" unique_id=1842486304 instance=ExtResource("4_80f45")]
+position = Vector2(-415, 24)
+move_speed = 50.0
+
+[node name="Enemy5" parent="Ennemies" unique_id=1608553973 instance=ExtResource("4_80f45")]
+position = Vector2(-509, -31)
+move_direction = Vector2(0, 50)
+move_speed = 60.0
+
+[node name="Coins" type="Node" parent="." unique_id=396912972]
+
+[node name="Coin" parent="Coins" unique_id=1279738351 instance=ExtResource("5_3a4mk")]
+position = Vector2(111, -50)
+
+[node name="Coin2" parent="Coins" unique_id=541603802 instance=ExtResource("5_3a4mk")]
+position = Vector2(-44, -12)
+
+[node name="Coin3" parent="Coins" unique_id=2120600092 instance=ExtResource("5_3a4mk")]
+position = Vector2(-138, -50)
+
+[node name="Coin4" parent="Coins" unique_id=965165915 instance=ExtResource("5_3a4mk")]
+position = Vector2(-205, -126)
+
+[node name="Coin5" parent="Coins" unique_id=2052892981 instance=ExtResource("5_3a4mk")]
+position = Vector2(-262, 3)
+
+[node name="Coin6" parent="Coins" unique_id=656681405 instance=ExtResource("5_3a4mk")]
+position = Vector2(-388, 15)
+
+[node name="Coin7" parent="Coins" unique_id=843516678 instance=ExtResource("5_3a4mk")]
+position = Vector2(-494, 57)
+
+[node name="Endflag" parent="." unique_id=485292006 instance=ExtResource("6_vr8tj")]
+position = Vector2(-525, 27)
+scene_to_load = ExtResource("8_5reni")

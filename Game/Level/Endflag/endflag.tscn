@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dl7rvehm7156t"]
+
+[ext_resource type="Script" uid="uid://disw4r3vgkv64" path="res://Game/Level/Endflag/endflag.gd" id="1_fco03"]
+[ext_resource type="Texture2D" uid="uid://dnnvo478ltfup" path="res://Assets/Sprites/Objects/tile_0112.png" id="2_xv1pb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vr8tj"]
+
+[node name="Endflag" type="Area2D" unique_id=485292006]
+script = ExtResource("1_fco03")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=578556241]
+texture = ExtResource("2_xv1pb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=687738400]
+position = Vector2(-1, 1)
+shape = SubResource("CircleShape2D_vr8tj")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

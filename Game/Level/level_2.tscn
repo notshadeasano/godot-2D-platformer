@@ -1,0 +1,99 @@
+[gd_scene format=4 uid="uid://bjeb754iiccx"]
+
+[ext_resource type="Script" uid="uid://cjc7i3dgklld5" path="res://Game/Level/background.gd" id="1_ycr23"]
+[ext_resource type="Texture2D" uid="uid://dfmik2edmqsm8" path="res://Assets/Sprites/Backgrounds/backgroundDesert.png" id="2_ycr23"]
+[ext_resource type="TileSet" uid="uid://cwkadvr0tiro5" path="res://Game/Level/tile_set.tres" id="3_daf6e"]
+[ext_resource type="PackedScene" uid="uid://b4b6ti2qvl4q4" path="res://Game/Player/player.tscn" id="4_kt1m8"]
+[ext_resource type="PackedScene" uid="uid://oc08wjdynq8n" path="res://Game/Level/Enemy/enemy.tscn" id="5_ewmic"]
+[ext_resource type="PackedScene" uid="uid://w7lcnkebj7a8" path="res://Game/Level/Coin/coin.tscn" id="6_bbwnk"]
+[ext_resource type="PackedScene" uid="uid://dl7rvehm7156t" path="res://Game/Level/Endflag/endflag.tscn" id="7_6tqab"]
+[ext_resource type="PackedScene" uid="uid://dyexubu53yoy4" path="res://Game/Menu/menu.tscn" id="8_ujyjc"]
+
+[node name="Level" type="Node2D" unique_id=2005353159]
+
+[node name="Background" type="Node2D" parent="." unique_id=1341538273]
+script = ExtResource("1_ycr23")
+
+[node name="BackgroundSprite" type="Sprite2D" parent="Background" unique_id=345159621]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="BackgroundSprite2" type="Sprite2D" parent="Background" unique_id=1328183416]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+position = Vector2(513, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="BackgroundSprite3" type="Sprite2D" parent="Background" unique_id=276835407]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+position = Vector2(1025, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="BackgroundSprite4" type="Sprite2D" parent="Background" unique_id=134710580]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+position = Vector2(1536, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="BackgroundSprite5" type="Sprite2D" parent="Background" unique_id=1463380812]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+position = Vector2(-512, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="BackgroundSprite6" type="Sprite2D" parent="Background" unique_id=923917895]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+position = Vector2(-1024, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="BackgroundSprite7" type="Sprite2D" parent="Background" unique_id=221907870]
+modulate = Color(1, 0.8745098, 0.39215687, 1)
+position = Vector2(-1535, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ycr23")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1284680687]
+tile_map_data = PackedByteArray("AAAAAP//AAACAAYAAAABAP//AAADAAYAAAACAP//AAADAAMAAAD9////AAABAAMAAAD+////AAACAAMAAAD/////AAABAAYAAAD9/wAAAAABAAYAAAD9/wEAAAABAAcAAAD+/wAAAAACAAYAAAD+/wEAAAACAAcAAAD//wAAAAADAAYAAAD//wEAAAADAAcAAAAAAAAAAAABAAYAAAABAAAAAAACAAYAAAACAAAAAAADAAYAAAAAAAEAAAABAAYAAAABAAEAAAACAAYAAAACAAEAAAADAAYAAAAAAAUAAAABAAcAAAABAAUAAAACAAcAAAACAAUAAAADAAcAAAAAAAQAAAABAAMAAAABAAQAAAACAAMAAAACAAQAAAADAAMAAAD7/wAAAAAAAAMAAAD6/wUAAAAAAAMAAAD9/wUAAAAAAAMAAAD//wQAAAAAAAIAAAD9/wYAAAAAAAYAAAD9/wcAAAAAAAYAAAD6/wYAAAAAAAYAAAD6/wcAAAAAAAYAAAD7/wEAAAAAAAcAAAD6/woAAAAAAAcAAAD6/wgAAAAAAAYAAAD6/wkAAAAAAAYAAAD9/wgAAAAAAAYAAAD9/wkAAAAAAAcAAAAEAAQAAAABAAIAAAAFAAQAAAACAAIAAAAGAAQAAAADAAIAAAAJAAMAAAABAAIAAAAKAAMAAAACAAIAAAALAAMAAAADAAIAAAANAAIAAAAAAAMAAAAPAAEAAAAAAAMAAAAHAAEAAAAAAAMAAAAFAAAAAAAAAAMAAAADAP//AAAAAAMAAAABAP7/AAADAAYAAAABAP3/AAADAAYAAAABAPz/AAADAAMAAAD///7/AAABAAYAAAAAAP7/AAACAAYAAAD///3/AAABAAYAAAAAAP3/AAACAAYAAAD///z/AAABAAMAAAAAAPz/AAACAAMAAAAIAAQAAAAAAAMAAAA=")
+tile_set = ExtResource("3_daf6e")
+
+[node name="Player" parent="." unique_id=431132947 instance=ExtResource("4_kt1m8")]
+position = Vector2(-37, -33)
+
+[node name="Ennemies" type="Node" parent="." unique_id=485582705]
+
+[node name="Enemy" parent="Ennemies" unique_id=1351834882 instance=ExtResource("5_ewmic")]
+position = Vector2(-145, 71)
+move_direction = Vector2(50, 0)
+
+[node name="Enemy2" parent="Ennemies" unique_id=1088440373 instance=ExtResource("5_ewmic")]
+position = Vector2(-73, 124)
+
+[node name="Enemy3" parent="Ennemies" unique_id=1144320832 instance=ExtResource("5_ewmic")]
+position = Vector2(144, 116)
+
+[node name="Coins" type="Node" parent="." unique_id=396912972]
+
+[node name="Coin" parent="Coins" unique_id=1279738351 instance=ExtResource("6_bbwnk")]
+position = Vector2(-82, -11)
+
+[node name="Coin2" parent="Coins" unique_id=285209753 instance=ExtResource("6_bbwnk")]
+position = Vector2(-101, 43)
+
+[node name="Coin3" parent="Coins" unique_id=495779213 instance=ExtResource("6_bbwnk")]
+position = Vector2(-27, 55)
+
+[node name="Coin4" parent="Coins" unique_id=499160444 instance=ExtResource("6_bbwnk")]
+position = Vector2(78, 53)
+
+[node name="Coin5" parent="Coins" unique_id=1694176539 instance=ExtResource("6_bbwnk")]
+position = Vector2(172, 33)
+
+[node name="Coin6" parent="Coins" unique_id=2041479762 instance=ExtResource("6_bbwnk")]
+position = Vector2(92, -26)
+
+[node name="Endflag" parent="." unique_id=485292006 instance=ExtResource("7_6tqab")]
+position = Vector2(49, -27)
+scene_to_load = ExtResource("8_ujyjc")

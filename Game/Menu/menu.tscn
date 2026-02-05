@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://dyexubu53yoy4"]
+
+[ext_resource type="Texture2D" uid="uid://dfmik2edmqsm8" path="res://Assets/Sprites/Backgrounds/backgroundDesert.png" id="1_fn6e0"]
+[ext_resource type="Script" uid="uid://co6tix7lbkh1t" path="res://Game/Menu/menu.gd" id="1_pm6nm"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fn6e0"]
+font_size = 48
+font_color = Color(1, 0.58431375, 0.2901961, 1)
+outline_size = 10
+outline_color = Color(0.3372549, 0.15294118, 1, 1)
+shadow_color = Color(0, 0, 0, 1)
+
+[node name="Menu" type="Control" unique_id=2036813708]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pm6nm")
+
+[node name="Background" type="TextureRect" parent="." unique_id=802793129]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fn6e0")
+expand_mode = 4
+
+[node name="Title" type="Label" parent="." unique_id=1116316942]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -259.0
+offset_top = -24.5
+offset_right = 259.0
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "2D Platformer Game
+"
+label_settings = SubResource("LabelSettings_fn6e0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="." unique_id=2022473409]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 5.0
+offset_right = 100.0
+offset_bottom = 55.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play
+"
+
+[node name="QuitButton" type="Button" parent="." unique_id=641008046]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = 64.0
+offset_right = 100.0
+offset_bottom = 114.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit
+
+"
+
+[connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="QuitButton" to="." method="_on_quit_button_pressed"]

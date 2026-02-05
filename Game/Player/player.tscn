@@ -1,0 +1,139 @@
+[gd_scene format=3 uid="uid://b4b6ti2qvl4q4"]
+
+[ext_resource type="Texture2D" uid="uid://dqt34x48u61cc" path="res://Assets/Sprites/Characters/character_0000.png" id="1_m57qa"]
+[ext_resource type="Script" uid="uid://r7lvx20vtskw" path="res://Game/Player/player.gd" id="1_s3asc"]
+[ext_resource type="Texture2D" uid="uid://clssfgfht31ty" path="res://Assets/Sprites/Characters/character_0001.png" id="3_letr6"]
+[ext_resource type="Script" uid="uid://c5vbb5gq3wgp2" path="res://Game/Player/camera_shake.gd" id="3_p2hw7"]
+[ext_resource type="Script" uid="uid://s5v30k0j2e01" path="res://Game/Player/player_ui.gd" id="4_segth"]
+[ext_resource type="Texture2D" uid="uid://dgs2rql68xa6l" path="res://Assets/Sprites/Objects/tile_0044.png" id="4_vytja"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m57qa"]
+radius = 7.0
+height = 22.0
+
+[sub_resource type="Animation" id="Animation_letr6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_letr6")]
+}
+
+[sub_resource type="Animation" id="Animation_vytja"]
+resource_name = "idle"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("1_m57qa")]
+}
+
+[sub_resource type="Animation" id="Animation_p2hw7"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_letr6")]
+}
+
+[sub_resource type="Animation" id="Animation_segth"]
+resource_name = "move"
+length = 0.3
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("3_letr6"), ExtResource("1_m57qa")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ch4ko"]
+_data = {
+&"RESET": SubResource("Animation_letr6"),
+&"idle": SubResource("Animation_vytja"),
+&"jump": SubResource("Animation_p2hw7"),
+&"move": SubResource("Animation_segth")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_vytja"]
+font_size = 38
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.5019608)
+
+[node name="Player" type="CharacterBody2D" unique_id=431132947 groups=["Player"]]
+script = ExtResource("1_s3asc")
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=186646236]
+texture = ExtResource("3_letr6")
+offset = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1764138838]
+position = Vector2(0, -11)
+shape = SubResource("CapsuleShape2D_m57qa")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=492786840]
+position = Vector2(0, -35)
+zoom = Vector2(3, 3)
+script = ExtResource("3_p2hw7")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=694278682]
+libraries/ = SubResource("AnimationLibrary_ch4ko")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=250380469]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1517473210]
+script = ExtResource("4_segth")
+
+[node name="HealthContainer" type="HBoxContainer" parent="CanvasLayer" unique_id=1958014283]
+offset_right = 454.0
+offset_bottom = 80.0
+
+[node name="Heart" type="TextureRect" parent="CanvasLayer/HealthContainer" unique_id=1057507907]
+layout_mode = 2
+texture = ExtResource("4_vytja")
+expand_mode = 2
+
+[node name="Heart2" type="TextureRect" parent="CanvasLayer/HealthContainer" unique_id=1582776328]
+layout_mode = 2
+texture = ExtResource("4_vytja")
+expand_mode = 2
+
+[node name="Heart3" type="TextureRect" parent="CanvasLayer/HealthContainer" unique_id=1096435751]
+layout_mode = 2
+texture = ExtResource("4_vytja")
+expand_mode = 2
+
+[node name="ScoreText" type="Label" parent="CanvasLayer" unique_id=1621436959]
+offset_left = 9.0
+offset_top = 81.0
+offset_right = 209.0
+offset_bottom = 134.0
+text = "500"
+label_settings = SubResource("LabelSettings_vytja")
